@@ -13,7 +13,14 @@ summary{cursor:pointer;font-weight:650;color:#ab4256}
 details p,#gateError{font-size:14px;margin:12px 0}
 #remind{width:100%;background:#fff3db;border-color:#f7dfaf;margin-top:16px;color:#83592f}
 #lockBtn{margin-left:auto}
-dialog{max-height:90dvh;overflow:auto}
+html{scrollbar-gutter:stable}
+html:has(dialog[open]),body:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
+dialog{position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 28px));max-width:calc(100% - 28px);max-height:90vh;max-height:90dvh;overflow-x:hidden;overflow-x:clip;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;overflow-wrap:anywhere;scrollbar-gutter:stable}
+dialog::backdrop{touch-action:none}
+dialog .row{flex-wrap:wrap}
+dialog :is(form,details,label,input,textarea,select,.row>*){min-width:0;max-width:100%}
+dialog input[type=date]{appearance:none;-webkit-appearance:none;min-height:46px}
+dialog textarea{resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:430px){input,select,textarea,#q{font-size:16px}header{gap:4px}dialog{padding:18px}header button{padding:8px 6px}}
 </style><body class="locked">
 <header><div><span>♥</span> 她的小事</div><button id="lockBtn" hidden>上鎖</button><button onclick="openSettings()">⚙ 設定與備份</button></header>
@@ -50,7 +57,7 @@ dialog{max-height:90dvh;overflow:auto}
 <button class="primary" id="applyPass">啟用加密</button></form></details>
 <details><summary>主畫面與儲存保護</summary>
 <p>在 Safari 點「分享」→「加入主畫面」，若有「以 Web App 打開」請開啟。若已有紀錄，請先匯出備份，再到主畫面 App 匯入。兩邊不會自動同步。</p>
-<p id="offlineState">正在檢查離線功能…</p><p id="persistState"></p>
+<p id="offlineState">正在檢查離線功能…</p><p>持久儲存可降低裝置空間不足時，瀏覽器自動清除手帳紀錄的機會。紀錄仍只存在這台裝置，不會同步到 iCloud。</p><p id="persistState"></p>
 <button id="persistBtn">請求持久儲存</button>
 <p>是否核准由瀏覽器決定。即使已核准，清除網站資料或移除 App 仍可能失去紀錄。</p></details>
 </dialog>
