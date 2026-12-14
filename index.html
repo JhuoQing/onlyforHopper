@@ -1,9 +1,22 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>她的小事｜戀愛手帳</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="theme-color" content="#ffdedc">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fffbf8;color:#503d3c;font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif}main,header{width:min(1060px,92%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:86px;font-size:21px;font-weight:750}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #eadfd9;border-radius:13px;background:white;padding:10px 15px;max-width:100%}button{cursor:pointer;font-size:15px;font-weight:600;transition:.18s}button:hover{transform:translateY(-2px);border-color:#d67b85}button:focus-visible,input:focus,textarea:focus,select:focus{outline:2px solid #d46d7e}button.primary{background:#bf5366;color:white;border-color:transparent;padding:11px 21px}header span{color:#c9596f;font-size:27px;vertical-align:middle}section{background:linear-gradient(90deg,#ffe6e3 20%,transparent),repeating-linear-gradient(90deg,#fff5 0 1px,transparent 1px 28px),repeating-linear-gradient(#fff5 0 1px,transparent 1px 28px),#ffdedc;border-radius:26px;padding:36px 5%;position:relative;overflow:hidden}section div{position:relative;width:62%;overflow-wrap:anywhere}svg{position:absolute;height:100%;right:3%;top:0;width:39%}small{color:#946c68;font-size:13px}section small{letter-spacing:3px;color:#ae4f60;font-weight:bold}h1{font: bold clamp(27px,4vw,42px)/1.35 serif;margin:9px 0}p{margin:6px 0 21px;color:#846865}nav,#list{display:grid;gap:14px;grid-template-columns:repeat(5,1fr);margin:22px 0 35px}nav button{padding:18px 5px;border-radius:18px}nav b{display:block;font-size:24px;margin-bottom:5px}nav small{margin-left:6px}nav .active{background:#fff0ef;border-color:#d87887;color:#b8455b}h2{font-size:21px;margin:0}#q{width:min(48%,280px);font-size:14px}#list{grid-template-columns:repeat(3,1fr);margin-top:16px}.card,.empty{padding:22px;background:white;border-radius:18px;border:1px solid #efe3dc;overflow-wrap:anywhere}.card p{white-space:pre-wrap;margin:6px 0 15px}.card h3{margin:12px 0 0}.card button{padding:4px 9px;font-size:14px}.empty{grid-column:1/-1;text-align:center;border-style:dashed;padding:36px 10px}.empty strong{display:block;margin:7px}.empty i{font:32px serif;color:#ca697a}footer{text-align:center;color:#987f79;font-size:13px;margin:32px 0}dialog{border:0;border-radius:22px;padding:26px;width:min(440px,94%);color:inherit}dialog::backdrop{background:#38232966}label{display:block;margin:14px 0;font-size:14px}label>*:not([type=checkbox]){display:block;width:100%;margin-top:5px;font-size:16px}textarea{resize:vertical}.danger{color:#ad364a}#notice{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#543f40;color:white;padding:9px 18px;border-radius:16px;white-space:nowrap}
 @media(max-width:680px){header{height:70px;font-size:18px}header button{font-size:13px;padding:8px}section{padding:24px 6%}section div{width:100%}section p{width:60%;font-size:14px}svg{right:-3%;top:auto;bottom:0;height:auto;width:48%}nav{gap:5px;margin:16px 0 26px}nav button{font-size:13px;padding:10px 0;border-radius:12px}nav small{display:block;margin:0}nav b{font-size:20px}#list{grid-template-columns:1fr}}
-</style>
-<header><div><span>♥</span> 她的小事</div><button onclick="settings.showModal()">⚙ 設定與備份</button></header>
+
+[hidden],body.locked>main,body.locked>header{display:none!important}
+details{border-top:1px solid #efdeda;margin-top:16px;padding:13px 0 0}
+summary{cursor:pointer;font-weight:650;color:#ab4256}
+details p,#gateError{font-size:14px;margin:12px 0}
+#remind{width:100%;background:#fff3db;border-color:#f7dfaf;margin-top:16px;color:#83592f}
+#lockBtn{margin-left:auto}
+dialog{max-height:90dvh;overflow:auto}
+@media(max-width:430px){input,select,textarea,#q{font-size:16px}header{gap:4px}dialog{padding:18px}header button{padding:8px 6px}}
+</style><body class="locked">
+<header><div><span>♥</span> 她的小事</div><button id="lockBtn" hidden>上鎖</button><button onclick="openSettings()">⚙ 設定與備份</button></header>
 <main><section>
 <svg viewBox="0 0 380 260" fill="#fffaf2" stroke="#754e46" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <defs><g id="flower" stroke="none"><path d="M0-6C-14-28-30-5-13 2C-31 16-5 27 0 11C9 29 28 10 13 2C31-11 7-25 0-6"/><circle cy="2" r="6" fill="#ffc465"/></g></defs>
@@ -18,16 +31,123 @@
 <path d="M307 119C259 77 306 76 307 97C326 72 346 111 307 119M67 193C39 174 62 163 67 177C78 158 94 185 67 193" fill="#ed8491" stroke="none"/>
 </svg>
 <div><small>OUR LITTLE NOTES</small><h1 id="heading"></h1><p id="sub"></p><button class="primary" onclick="edit()">＋ 新增紀錄</button></div></section>
-<nav id="cats"></nav><div class="row"><h2 id="title"></h2><input id="q" type="search" placeholder="搜尋紀錄…" aria-label="搜尋紀錄"></div><div id="list"></div><footer id="foot">♡　紀錄只保存在這個瀏覽器</footer></main>
+<button hidden id="remind" onclick="openSettings()">♡ 記得備份手帳，點此匯出到「檔案」</button><nav id="cats"></nav><div class="row"><h2 id="title"></h2><input id="q" type="search" placeholder="搜尋紀錄…" aria-label="搜尋紀錄"></div><div id="list"></div><footer id="foot">♡　紀錄只保存在這個瀏覽器</footer></main>
 <dialog id="editor"><form id="entry"><div class="row"><h2 id="mode"></h2><button type="button" onclick="editor.close()">關閉</button></div>
 <label>分類<select id="kind"></select></label><label>標題<input required maxlength="100" id="topic"></label><label>詳細內容<textarea rows="4" id="bodyText" placeholder="寫下想記住的細節…"></textarea></label><label>日期<input type="date" id="day"></label><label id="annual"><input type="checkbox" id="repeat"> 每年紀念</label><div class="row"><button class="danger" type="button" id="removeBtn">刪除</button><button class="primary">儲存紀錄</button></div></form></dialog>
-<dialog id="settings"><form id="profile"><div class="row"><h2>設定與備份</h2><button type="button" onclick="settings.close()">關閉</button></div><label>她的暱稱<input id="nick" maxlength="16" placeholder="她"></label><label>在一起的第一天<input type="date" id="since"></label><button class="primary">儲存設定</button></form><hr style="border:1px solid #f6eae6;margin:22px 0"><p>資料與備份皆未加密。清除瀏覽器資料、使用無痕模式或移動網頁檔案，都可能讓你讀不到紀錄。請定期備份並妥善保管。</p><button id="backup">匯出備份</button> <button onclick="restore.click()">匯入備份</button><input hidden type="file" accept=".json" id="restore"></dialog><div role="status" hidden id="notice"></div>
+<dialog id="settings"><form id="profile"><div class="row"><h2>設定與備份</h2><button type="button" onclick="settings.close()">關閉</button></div><label>她的暱稱<input id="nick" maxlength="16" placeholder="她"></label><label>在一起的第一天<input type="date" id="since"></label><button class="primary">儲存設定</button></form><details open><summary>備份與還原</summary>
+<p id="lastCopy"></p>
+<label>開啟手帳時提醒<select id="interval"><option value="7">每 7 天</option><option value="14">每 14 天</option><option value="30">每 30 天</option><option value="0">關閉提醒</option></select></label>
+<button id="backup" class="primary">匯出備份</button> <button onclick="restore.click()">匯入備份</button>
+<input hidden type="file" accept=".json,application/json" id="restore">
+<p id="copyNote"></p>
+<p>在 iPhone 將下載的 JSON 檔存到「檔案」中的 iCloud Drive。確認檔案已存好，再按下方按鈕。手帳不會自動上傳。</p>
+<button id="verified">我已確認備份完成</button></details>
+<details><summary id="privacy">密碼加密</summary>
+<p>設定後會加密本機紀錄及新備份，舊備份仍維持原狀。重新開啟或手動上鎖後須輸入密碼。忘記密碼無法復原，請妥善保存。</p>
+<form id="protect"><label id="oldLabel">目前密碼<input id="oldPass" type="password" autocomplete="current-password"></label>
+<label>新密碼（至少 10 個字元）<input id="passA" type="password" autocomplete="new-password" minlength="10" required></label>
+<label>確認新密碼<input id="passB" type="password" autocomplete="new-password" required></label>
+<button class="primary" id="applyPass">啟用加密</button></form></details>
+<details><summary>主畫面與儲存保護</summary>
+<p>在 Safari 點「分享」→「加入主畫面」，若有「以 Web App 打開」請開啟。若已有紀錄，請先匯出備份，再到主畫面 App 匯入。兩邊不會自動同步。</p>
+<p id="offlineState">正在檢查離線功能…</p><p id="persistState"></p>
+<button id="persistBtn">請求持久儲存</button>
+<p>是否核准由瀏覽器決定。即使已核准，清除網站資料或移除 App 仍可能失去紀錄。</p></details>
+</dialog>
+<dialog id="gate"><form id="unlockForm"><h2 id="gateTitle">解鎖手帳</h2>
+<label>密碼<input id="secret" type="password" required autocomplete="current-password"></label>
+<p role="alert" id="gateError"></p><button class="primary" id="unlockBtn">解鎖</button> <button type="button" id="cancelGate">取消</button></form></dialog>
+<div role="status" hidden id="notice"></div>
 <script>
 const names=['全部紀錄','她的喜好','重要日子','願望清單','相處回憶'],icons=['📖','🍓','📅','🎁','📷'],key='her.notes.v1',iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),today=()=>iso(new Date()),diff=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000
 let data={nick:'',since:'',items:[]},cat=0,index=-1,timer,blocked=false
-function valid(d){const date=s=>typeof s==='string'&&(!s||(/^\d{4}-\d\d-\d\d$/.test(s)&&isFinite(Date.parse(s))&&new Date(s).toISOString().startsWith(s)));return typeof d.nick==='string'&&date(d.since)&&Array.isArray(d.items)&&d.items.every(x=>[1,2,3,4].includes(x.kind)&&typeof x.topic==='string'&&typeof x.body==='string'&&date(x.day)&&typeof x.repeat==='boolean')}
-try{let raw=localStorage.getItem(key);if(raw!==null){let obj=JSON.parse(raw);if(!valid(obj))throw Error();data=obj}}catch{blocked=true;foot.textContent='無法讀取本機資料，請確認瀏覽器設定。'}
-function save(next){try{if(blocked||!valid(next))throw Error();localStorage.setItem(key,JSON.stringify(next))}catch{alert('無法儲存，請確認瀏覽器允許本機儲存且空間足夠。');return false}data=next;render();notice.hidden=false;notice.textContent='已儲存在本機 ♡';clearTimeout(timer);timer=setTimeout(()=>notice.hidden=true,1800);return true}
+function valid(d){const date=s=>typeof s==='string'&&(!s||(/^\d{4}-\d\d-\d\d$/.test(s)&&isFinite(Date.parse(s))&&new Date(s).toISOString().startsWith(s)));return typeof d.nick==='string'&&date(d.since)&&Array.isArray(d.items)&&d.items.every(x=>[1,2,3,4].includes(x.kind)&&typeof x.topic==='string'&&typeof x.body==='string'&&date(x.day)&&(x.kind!==2||!!x.day)&&typeof x.repeat==='boolean')}
+const randomBytes=n=>crypto.getRandomValues(new Uint8Array(n))
+function b64(bytes){
+  let value=''
+  for(let i=0;i<bytes.length;i+=8192)value+=String.fromCharCode(...bytes.subarray(i,i+8192))
+  return btoa(value)
+}
+function bytes(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function derive(password,salt=b64(randomBytes(16))){
+  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey'])
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(salt),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+  return {k,salt}
+}
+async function encode(d,v){
+  const plain=JSON.stringify(d)
+  if(!v)return plain
+  const iv=randomBytes(12)
+  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},v.k,new TextEncoder().encode(plain))
+  return JSON.stringify({format:'hopper-v1',salt:v.salt,iv:b64(iv),cipher:b64(new Uint8Array(cipher))})
+}
+async function decrypt(box,password){
+  if(box.format!=='hopper-v1'||bytes(box.salt).length!==16||bytes(box.iv).length!==12)throw Error()
+  const v=await derive(password,box.salt)
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(box.iv)},v.k,bytes(box.cipher))
+  const d=JSON.parse(new TextDecoder().decode(plain))
+  if(!valid(d))throw Error()
+  return {v,d}
+}
+let vault=null,raw=null,busy=false,pending=null
+const stampKey=key+'.backup',freqKey=key+'.interval'
+function toast(message){
+  notice.hidden=false;notice.textContent=message;clearTimeout(timer)
+  timer=setTimeout(()=>notice.hidden=true,2500)
+}
+async function save(next,v=vault,reset=false){
+  if(busy)return false
+  busy=true
+  try{
+    if(blocked||!valid(next))throw Error()
+    const value=await encode(next,v)
+    if(localStorage.getItem(key)!==raw){
+      alert('另一個分頁已變更資料，請重新整理再試。');return false
+    }
+    if(reset)localStorage.removeItem(stampKey)
+    localStorage.setItem(key,value)
+    raw=value;data=next;vault=v;sync();toast('已儲存在本機 ♡');return true
+  }catch{alert('無法儲存，請確認本機空間、日期和瀏覽器權限。');return false}
+  finally{busy=false}
+}
+function reminder(){
+  if(blocked)return
+  const last=localStorage.getItem(stampKey)
+  interval.value=localStorage.getItem(freqKey)??'7'
+  lastCopy.textContent=last?'上次確認備份：'+last:'尚未確認過備份'
+  remind.hidden=!(+interval.value&&(data.items.length||data.nick||data.since)&&(!last||diff(today(),last)>=+interval.value))
+}
+function refreshPanel(){
+  lockBtn.hidden=!vault
+  oldLabel.hidden=!vault;oldPass.required=!!vault
+  privacy.textContent=vault?'密碼加密 · 已啟用':'密碼加密 · 尚未啟用'
+  applyPass.textContent=vault?'變更密碼':'啟用加密'
+  copyNote.textContent=vault?'備份已加密，還原時需要匯出當時的密碼。':'目前資料與備份皆未加密。建議先設定密碼。'
+  reminder()
+}
+function askPassword(box,isImport){
+  pending={box,isImport}
+  secret.value='';gateError.textContent=''
+  gateTitle.textContent=isImport?'輸入備份密碼':'解鎖手帳'
+  cancelGate.hidden=!isImport
+  gate.showModal()
+}
+function start(){
+  try{
+    raw=localStorage.getItem(key)
+    if(raw!==null){
+      const parsed=JSON.parse(raw)
+      if(parsed?.format==='hopper-v1'){askPassword(parsed,false);return}
+      if(!valid(parsed))throw Error()
+      data=parsed
+    }
+    sync();document.body.classList.remove('locked')
+  }catch{
+    blocked=true
+    document.querySelector('main').textContent='無法讀取手帳。請確認瀏覽器允許本機儲存，並保留原有網站資料。'
+    document.body.classList.remove('locked');document.querySelector('header').hidden=true
+  }
+}
 function el(parent,tag,str){let e=document.createElement(tag);e.textContent=str;parent.append(e);return e}
 function left(x){let s=x.day;if(x.repeat&&s<today()){let y=new Date().getFullYear();do{s=String(y++).padStart(4,"0")+x.day.slice(4)}while(s<today()||new Date(s).toISOString().slice(0,10)!==s)}return diff(s,today())}
 function render(){
@@ -42,12 +162,100 @@ if(!rows.length){let box=el(list,'div','');box.className='empty';el(box,'i','♡
 names.slice(1).forEach((n,i)=>kind.add(new Option(n,i+1)))
 kind.onchange=()=>{day.required=kind.value==='2';annual.hidden=!day.required;topic.placeholder=['','例如：最愛的飲料','例如：她的生日','例如：一起去看極光','例如：第一次約會'][kind.value]}
 function edit(i=-1){index=i;let x=data.items[i];mode.textContent=x?'編輯紀錄':'新增紀錄';removeBtn.hidden=!x;kind.value=x?.kind||cat||1;topic.value=x?.topic||'';bodyText.value=x?.body||'';day.value=x?.day??(cat===4?today():'');repeat.checked=x?.repeat??true;kind.onchange();editor.showModal()}
-entry.onsubmit=e=>{e.preventDefault();if(!topic.value.trim())return alert('請輸入標題');let items=data.items.slice();if(index>=0)items.splice(index,1);items.unshift({kind:+kind.value,topic:topic.value.trim(),body:bodyText.value,day:day.value,repeat:day.required&&repeat.checked});if(save({...data,items})){editor.close();q.value='';if(cat)cat=+kind.value;render()}}
-removeBtn.onclick=()=>{if(confirm('確定刪除這筆紀錄？')&&save({...data,items:data.items.filter((_,i)=>i!==index)}))editor.close()}
-profile.onsubmit=e=>{e.preventDefault();if(save({...data,nick:nick.value.trim(),since:since.value}))settings.close()}
-function sync(){nick.value=data.nick;since.value=data.since;since.max=today();render()}
-settings.onclose=sync
-backup.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='她的小事-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-restore.onchange=async()=>{try{let d=JSON.parse(await restore.files[0].text());if(!valid(d)||d.since>today()||d.items.some(x=>x.kind===2&&!x.day))throw Error();if(confirm('將以備份中的 '+d.items.length+' 筆紀錄及設定取代目前資料，確定繼續？')&&save(d)){cat=0;q.value='';settings.close();sync()}}catch{alert('無法讀取備份，請選擇本站匯出的 JSON 檔。')}finally{restore.value=''}}
-q.oninput=render;sync();window.addEventListener('focus',render)
-</script></html>
+entry.onsubmit=async e=>{e.preventDefault();if(!topic.value.trim())return alert('請輸入標題');let items=data.items.slice();if(index>=0)items.splice(index,1);items.unshift({kind:+kind.value,topic:topic.value.trim(),body:bodyText.value,day:day.value,repeat:day.required&&repeat.checked});if(await save({...data,items})){editor.close();q.value='';if(cat)cat=+kind.value;render()}}
+removeBtn.onclick=async()=>{if(confirm('確定刪除這筆紀錄？')&&await save({...data,items:data.items.filter((_,i)=>i!==index)}))editor.close()}
+profile.onsubmit=async e=>{e.preventDefault();if(await save({...data,nick:nick.value.trim(),since:since.value}))settings.close()}
+function sync(){nick.value=data.nick;since.value=data.since;since.max=today();refreshPanel();render()}
+settings.onclose=()=>{protect.reset();sync()}
+function openSettings(){
+  refreshPanel()
+  settings.showModal();settings.scrollTop=0
+  checkStorage()
+}
+lockBtn.onclick=()=>{if(!busy){document.body.classList.add('locked');location.reload()}}
+protect.onsubmit=async e=>{
+  e.preventDefault()
+  if(passA.value!==passB.value||passA.value.trim().length<10)return alert('請確認兩次密碼相同，且至少有 10 個字元。')
+  const password=passA.value,previous=oldPass.value,initial=raw
+  applyPass.disabled=true
+  try{
+    if(vault)await decrypt(JSON.parse(initial),previous)
+    const v=await derive(password)
+    if(initial!==raw||!settings.open)return
+    if(await save(data,v,true)){
+      protect.reset();settings.close();alert('已加密。請用新密碼重新備份，並妥善保管密碼。')
+    }
+  }catch{alert('請確認目前密碼正確，並使用支援加密的 HTTPS 瀏覽器。')}
+  finally{applyPass.disabled=false}
+}
+interval.onchange=()=>{
+  try{localStorage.setItem(freqKey,interval.value);reminder()}catch{alert('無法儲存提醒設定。')}
+}
+verified.onclick=()=>{
+  try{localStorage.setItem(stampKey,today());reminder()}catch{alert('無法更新備份日期。')}
+}
+backup.onclick=()=>{
+  if(!raw)return alert('請先儲存一筆紀錄或設定。')
+  if(!vault&&!confirm('這份備份沒有加密，仍要匯出嗎？'))return
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}))
+  a.download='她的小事-'+today()+(vault?'-加密':'')+'.json'
+  document.body.append(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+async function importData(d,v){
+  if(!valid(d))throw Error()
+  const target=vault||v
+  const note=vault?'沿用目前手帳密碼。':v?'以備份密碼加密。':'資料未加密。'
+  if(!confirm('用備份中的 '+d.items.length+' 筆紀錄及設定覆蓋目前的 '+data.items.length+' 筆紀錄？'+note+' 建議先備份目前資料。'))return
+  if(await save(d,target,true)){cat=0;q.value='';settings.close();sync()}
+}
+restore.onchange=async()=>{
+  const file=restore.files[0];restore.value=''
+  if(!file)return
+  try{
+    if(file.size>16000000)throw Error()
+    const obj=JSON.parse(await file.text())
+    if(obj?.format==='hopper-v1')askPassword(obj,true)
+    else await importData(obj,null)
+  }catch{alert('無法讀取備份，請選擇手帳匯出的 JSON 檔。')}
+}
+gate.oncancel=e=>{if(!pending?.isImport||unlockBtn.disabled)e.preventDefault()}
+gate.onclose=()=>{secret.value='';pending=null}
+cancelGate.onclick=()=>gate.close()
+unlockForm.onsubmit=async e=>{
+  e.preventDefault()
+  if(unlockBtn.disabled)return
+  unlockBtn.disabled=cancelGate.disabled=true
+  try{
+    const {v,d}=await decrypt(pending.box,secret.value)
+    if(pending.isImport)await importData(d,v)
+    else{vault=v;data=d;sync();document.body.classList.remove('locked')}
+    gate.close()
+  }catch{gateError.textContent='密碼不正確或檔案受損，請再試一次。';secret.select()}
+  finally{unlockBtn.disabled=cancelGate.disabled=false}
+}
+async function checkStorage(request=false){
+  const storage=navigator.storage
+  persistBtn.disabled=true
+  try{
+    const granted=request?await storage.persist():await storage.persisted()
+    persistState.textContent=granted?'已獲持久儲存保護':request?'瀏覽器尚未核准，請加入主畫面後再試。':'尚未獲持久儲存保護'
+    persistBtn.disabled=granted||!storage.persist
+  }catch{persistState.textContent='目前環境無法請求持久儲存，請定期備份。'}
+}
+persistBtn.onclick=()=>checkStorage(true)
+offlineState.textContent='離線功能尚未就緒，請連網開啟網站。'
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
+    .then(()=>{offlineState.textContent='離線網頁已就緒，可從此裝置開啟。'})
+    .catch(()=>{offlineState.textContent='無法準備離線網頁，請連網重新整理。'})
+}
+window.addEventListener('storage',e=>{
+  if((e.key===key||e.key===null)&&localStorage.getItem(key)!==raw)location.reload()
+})
+window.addEventListener('pageshow',e=>{if(e.persisted&&vault)location.reload()})
+window.addEventListener('focus',()=>{if(!blocked&&!document.body.classList.contains('locked')){render();reminder()}})
+q.oninput=render
+start()
+</script></body></html>
